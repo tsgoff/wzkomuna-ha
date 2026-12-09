@@ -1,0 +1,86 @@
+submit_reading:
+  name: Zählerstand melden
+  description: >-
+    Übermittelt einen Wasserzählerstand (ohne Nachkommastellen in m³) an das
+    komuna Wasserzählerkarte-Online-Portal. Es kann entweder ein direkter Wert,
+    ein beliebiger Home-Assistant-Sensor oder der konfigurierte Sensor bzw.
+    manuelle Wert verwendet werden.
+  fields:
+    config_entry_id:
+      name: Integration
+      description: >-
+        Ziel-Integration (optional, wenn nur ein Wasserzähler konfiguriert ist).
+      required: false
+      selector:
+        config_entry:
+          integration: wzkomuna
+    reading:
+      name: Zählerstand (m³)
+      description: >-
+        Manueller Zählerstand in m³ (Nachkommastellen werden gemäß Rundungsmodus
+        verarbeitet). Hat Vorrang vor entity_id und konfiguriertem Sensor.
+      required: false
+      example: 269
+      selector:
+        number:
+          min: 0
+          max: 999999
+          step: 0.001
+          mode: box
+          unit_of_measurement: m³
+    entity_id:
+      name: Wasserzähler-Sensor
+      description: >-
+        Home-Assistant-Sensor für den Wasserzählerstand (m³ oder L). Überschreibt
+        für diesen Aufruf den in der Integration hinterlegten Sensor.
+      required: false
+      example: sensor.wasserzahler_hauptzahler
+      selector:
+        entity:
+          domain: sensor
+    reading_date:
+      name: Ablesedatum
+      description: >-
+        Ablesedatum im Format YYYY-MM-DD (Standard: heutiges Datum). Muss
+        innerhalb des vom Portal vorgegebenen Datumsbereichs liegen.
+      required: false
+      example: "2026-12-09"
+      selector:
+        date:
+    rounding_mode:
+      name: Rundungsmodus
+      description: >-
+        Wie Nachkommastellen von Sensoren auf ganze m³ gerundet werden sollen
+        (Standard: Einstellung der Integration).
+      required: false
+      selector:
+        select:
+          options:
+            - label: Abrunden / Vorkommastellen (Standard)
+              value: floor
+            - label: Kaufmännisch runden
+              value: round
+            - label: Aufrunden
+              value: ceil
+    dry_run:
+      name: Testlauf (Dry Run)
+      description: >-
+        Wenn aktiviert, werden Login, Datumsbereich und Zählerstand live gegen
+        das Portal geprüft, aber KEIN Zählerstand abgesendet.
+      required: false
+      default: false
+      selector:
+        boolean:
+
+refresh:
+  name: Portaldaten aktualisieren
+  description: Ruft den aktuellen Status und Zählerstand sofort vom komuna-Portal ab.
+  fields:
+    config_entry_id:
+      name: Integration
+      description: >-
+        Ziel-Integration (optional, wenn nur ein Wasserzähler konfiguriert ist).
+      required: false
+      selector:
+        config_entry:
+          integration: wzkomuna

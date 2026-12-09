@@ -1,0 +1,119 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "komuna Wasserzählerkarte Online (WZKO)",
+        "description": "Connect your municipality's komuna water meter portal. You can optionally link an existing Home Assistant water meter sensor or submit readings manually.",
+        "data": {
+          "portal_url": "Portal URL (or municipality ID)",
+          "username": "Username",
+          "password": "Password",
+          "source_sensor": "Water meter sensor (optional)",
+          "rounding_mode": "Rounding mode (whole m³)"
+        },
+        "data_description": {
+          "portal_url": "Full URL from your municipality letter, e.g. https://wzko.komuna.net/Citizen/370",
+          "source_sensor": "Optional Home Assistant sensor providing the meter reading in m³ or L.",
+          "rounding_mode": "The portal requires whole cubic meters without decimals."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Update komuna WZKO credentials",
+        "description": "The credentials for {portal_url} are no longer valid. Please enter the current username and password from your water meter card.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure komuna WZKO",
+        "description": "Update the portal URL or yearly username and password from your municipality letter.",
+        "data": {
+          "portal_url": "Portal URL (or municipality ID)",
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the komuna portal.",
+      "invalid_auth": "Invalid username or password.",
+      "invalid_url": "Invalid portal URL.",
+      "portal_closed": "The online submission period on this portal is currently closed.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This komuna WZKO account is already configured.",
+      "reauth_successful": "Credentials updated successfully.",
+      "reconfigure_successful": "Configuration updated successfully."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "komuna WZKO Options",
+        "description": "Configure an optional water meter sensor, rounding mode, and polling interval.",
+        "data": {
+          "source_sensor": "Water meter sensor (optional)",
+          "rounding_mode": "Rounding mode (whole m³)",
+          "scan_interval_hours": "Portal refresh interval (hours)"
+        }
+      }
+    }
+  },
+  "selector": {
+    "rounding_mode": {
+      "options": {
+        "floor": "Truncate decimals / round down (standard)",
+        "round": "Round to nearest integer",
+        "ceil": "Round up"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "portal_reading": {
+        "name": "Portal meter reading"
+      },
+      "previous_reading": {
+        "name": "Previous year reading"
+      },
+      "previous_consumption": {
+        "name": "Previous year consumption"
+      },
+      "current_consumption": {
+        "name": "Current consumption"
+      },
+      "prepared_reading": {
+        "name": "Prepared meter reading"
+      },
+      "submission_period": {
+        "name": "Submission period"
+      },
+      "last_submission": {
+        "name": "Last submission"
+      }
+    },
+    "binary_sensor": {
+      "submission_window_open": {
+        "name": "Submission window open"
+      }
+    },
+    "number": {
+      "manual_reading": {
+        "name": "Manual meter reading"
+      }
+    },
+    "button": {
+      "submit_sensor_reading": {
+        "name": "Submit reading from sensor"
+      },
+      "submit_manual_reading": {
+        "name": "Submit manual reading"
+      },
+      "refresh_portal": {
+        "name": "Refresh portal data"
+      }
+    }
+  }
+}

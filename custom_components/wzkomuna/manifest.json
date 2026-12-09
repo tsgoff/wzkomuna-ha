@@ -1,0 +1,12 @@
+{
+  "domain": "wzkomuna",
+  "name": "komuna Wasserzählerkarte Online (WZKO)",
+  "codeowners": ["@tsgoff"],
+  "config_flow": true,
+  "documentation": "https://github.com/tsgoff/wzkomuna-ha",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/tsgoff/wzkomuna-ha/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

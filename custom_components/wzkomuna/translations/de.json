@@ -1,0 +1,119 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "komuna Wasserzählerkarte Online (WZKO)",
+        "description": "Verbinde dein komuna-Wasserzählerportal. Du kannst optional einen bestehenden Home-Assistant-Wasserzähler-Sensor verknüpfen oder Zählerstände manuell melden.",
+        "data": {
+          "portal_url": "Portal-URL (oder Gemeinde-ID)",
+          "username": "Benutzername",
+          "password": "Passwort",
+          "source_sensor": "Wasserzähler-Sensor (optional)",
+          "rounding_mode": "Rundungsmodus (ganze m³)"
+        },
+        "data_description": {
+          "portal_url": "Vollständige URL vom Anschreiben deiner Gemeinde, z. B. https://wzko.komuna.net/Citizen/370",
+          "source_sensor": "Optionaler Home-Assistant-Sensor für den aktuellen Wasserzählerstand in m³ oder Liter.",
+          "rounding_mode": "Das Portal akzeptiert nur ganze m³ ohne Nachkommastellen."
+        }
+      },
+      "reauth_confirm": {
+        "title": "komuna WZKO Zugangsdaten aktualisieren",
+        "description": "Die Zugangsdaten für {portal_url} sind nicht mehr gültig. Bitte gib Benutzername und Passwort vom aktuellen Anschreiben ein.",
+        "data": {
+          "username": "Benutzername",
+          "password": "Passwort"
+        }
+      },
+      "reconfigure": {
+        "title": "komuna WZKO neu konfigurieren",
+        "description": "Aktualisiere Portal-URL oder jährliche Zugangsdaten (Benutzername und Passwort) vom aktuellen Anschreiben.",
+        "data": {
+          "portal_url": "Portal-URL (oder Gemeinde-ID)",
+          "username": "Benutzername",
+          "password": "Passwort"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zum komuna-Portal fehlgeschlagen.",
+      "invalid_auth": "Benutzername oder Passwort ungültig.",
+      "invalid_url": "Ungültige Portal-URL.",
+      "portal_closed": "Der Online-Abgabezeitraum ist derzeit geschlossen.",
+      "unknown": "Unerwarteter Fehler."
+    },
+    "abort": {
+      "already_configured": "Dieser komuna-WZKO-Zugang ist bereits eingerichtet.",
+      "reauth_successful": "Zugangsdaten erfolgreich aktualisiert.",
+      "reconfigure_successful": "Konfiguration erfolgreich aktualisiert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "komuna WZKO Optionen",
+        "description": "Konfiguriere optional einen Wasserzähler-Sensor, den Rundungsmodus und das Abfrageintervall.",
+        "data": {
+          "source_sensor": "Wasserzähler-Sensor (optional)",
+          "rounding_mode": "Rundungsmodus (ganze m³)",
+          "scan_interval_hours": "Portal-Abfrageintervall (Stunden)"
+        }
+      }
+    }
+  },
+  "selector": {
+    "rounding_mode": {
+      "options": {
+        "floor": "Vorkommastellen / Abrunden (Standard)",
+        "round": "Kaufmännisch runden",
+        "ceil": "Aufrunden"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "portal_reading": {
+        "name": "Portal-Zählerstand"
+      },
+      "previous_reading": {
+        "name": "Vorjahresstand"
+      },
+      "previous_consumption": {
+        "name": "Vorjahresverbrauch"
+      },
+      "current_consumption": {
+        "name": "Aktueller Verbrauch"
+      },
+      "prepared_reading": {
+        "name": "Vorgemerkter Zählerstand"
+      },
+      "submission_period": {
+        "name": "Abgabezeitraum"
+      },
+      "last_submission": {
+        "name": "Letzte Meldung"
+      }
+    },
+    "binary_sensor": {
+      "submission_window_open": {
+        "name": "Abgabezeitraum aktiv"
+      }
+    },
+    "number": {
+      "manual_reading": {
+        "name": "Manueller Zählerstand"
+      }
+    },
+    "button": {
+      "submit_sensor_reading": {
+        "name": "Zählerstand aus Sensor melden"
+      },
+      "submit_manual_reading": {
+        "name": "Manuellen Zählerstand melden"
+      },
+      "refresh_portal": {
+        "name": "Portaldaten aktualisieren"
+      }
+    }
+  }
+}
